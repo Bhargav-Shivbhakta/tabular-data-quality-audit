@@ -1,0 +1,18 @@
+
+Dataset: bc | condition: mixed_dup_noise | severity 15% | rows 131
+Before: {'completeness': 0.924, 'validity': 0.993, 'consistency': 1.0, 'uniqueness': 0.992, 'plausibility': 0.957}
+
+Step 1: sees [missing_num=0.30, range_viol=0.03, anomaly_rate=0.17, iforest_rate=0.21, exact_dup=0.03, near_dup=0.40]
+   top choices: dedup_near (Q=0.79), impute_knn (Q=0.73), impute_median (Q=0.71)
+   -> dedup_near  reward=+0.46  changed: {'overwritten': 0, 'filled': 0, 'blanked': 0, 'rows_removed': 13, 'changed_clean_looking': 0}
+
+Step 2: sees [missing_num=0.30, range_viol=0.03, anomaly_rate=0.18, iforest_rate=0.24]
+   top choices: impute_median (Q=0.35), clip_conservative (Q=0.27), impute_knn (Q=0.15)
+   -> impute_median  reward=+0.28  changed: {'overwritten': 0, 'filled': 265, 'blanked': 0, 'rows_removed': 0, 'changed_clean_looking': 0}
+
+Step 3: sees [range_viol=0.03, anomaly_rate=0.17, iforest_rate=0.24]
+   top choices: STOP (Q=0.00), clip_conservative (Q=-0.15), iforest_to_missing (Q=-0.27)
+   -> STOP  reward=+0.00  changed: {}
+
+After:  {'completeness': 1.0, 'validity': 0.994, 'consistency': 1.0, 'uniqueness': 1.0, 'plausibility': 0.95}
+True result (answer key): {'repair_score': 0.102, 'false_mod_rate': 0.0, 'retention': 0.947, 'J': 0.612}

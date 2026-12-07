@@ -1,0 +1,131 @@
+{
+  "dataset": {
+    "dataset": "UCI Adult Income",
+    "source": "https://archive.ics.uci.edu/dataset/2/adult",
+    "license": "CC BY 4.0 (stated on the UCI dataset page)",
+    "doi": "10.24432/C5XW20",
+    "unit_of_observation": "one person (adult) from the census extract",
+    "population_and_period": "1994 US Census Bureau database extract (Becker and Kohavi)",
+    "privacy": "anonymised public extract; no direct identifiers",
+    "files": {
+      "adult.data": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "bytes": 3974305
+      },
+      "adult.test": {
+        "sha256": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05",
+        "bytes": 2003153
+      }
+    },
+    "native_label_format_inconsistencies": 16281,
+    "raw_rows": 48842,
+    "rows_with_native_missing_removed": 3620,
+    "reference_rows": 39240,
+    "exact_duplicates_removed_before_split": 5982,
+    "split_sizes": {
+      "train": 23544,
+      "val": 7848,
+      "test": 7848
+    },
+    "split_seed": 0,
+    "validation_use": {
+      "val_probe_rows": 3925,
+      "val_tune_rows": 3923,
+      "note": "val_probe: clean sample for the reward's validation utility; val_tune: tables for choosing reward weights and fixed sequences; the two halves are disjoint; test rows are used only for final results"
+    }
+  },
+  "schema": {
+    "name": "adult",
+    "n_numeric": 5,
+    "n_categorical": 8,
+    "target": "income",
+    "group_col": "occupation",
+    "linked_pair": "education <-> education-num",
+    "subgroup_cols": [
+      "sex",
+      "race"
+    ],
+    "range_source": "UCI documentation / observed census bounds"
+  },
+  "config": {
+    "dataset": "adult",
+    "data_dir": "data",
+    "out_dir": "results",
+    "mode": "full",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ablation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "rows_per_instance": 1000,
+    "train_pool": 150,
+    "episodes": 800,
+    "eval_every": 50,
+    "test_seeds": [
+      100,
+      101
+    ],
+    "search_len": 2,
+    "search_beam": 10,
+    "search_horizon": 6,
+    "search_topk": 10,
+    "oracle_instances": 6,
+    "downstream_rows": 4000,
+    "jobs": 1,
+    "algos": [
+      "tabular_q",
+      "dqn",
+      "double_dqn",
+      "dueling_dqn"
+    ],
+    "reward_ablations": [
+      "no_q",
+      "no_u",
+      "no_l",
+      "no_c",
+      "util_only",
+      "oracle"
+    ],
+    "weight_grid": [
+      {
+        "q": 2.0,
+        "u": 1.5,
+        "l": 2.0,
+        "c": 0.1
+      },
+      {
+        "q": 1.0,
+        "u": 1.0,
+        "l": 1.0,
+        "c": 0.1
+      },
+      {
+        "q": 2.0,
+        "u": 1.0,
+        "l": 4.0,
+        "c": 0.1
+      },
+      {
+        "q": 1.0,
+        "u": 2.0,
+        "l": 2.0,
+        "c": 0.1
+      },
+      {
+        "q": 3.0,
+        "u": 1.0,
+        "l": 2.0,
+        "c": 0.05
+      }
+    ],
+    "weight_episodes": 300,
+    "weight_seed": 99
+  }
+}

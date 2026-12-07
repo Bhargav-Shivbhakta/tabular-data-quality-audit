@@ -1,0 +1,5 @@
+condition,seed,max_within_set_range,all_orderings_range
+mixed_dup_noise,100,0.0146,0.038
+mixed_dup_noise,101,0.0058,0.0146
+mixed_spike_missing,100,0.0088,0.0117
+mixed_spike_missing,101,0.0205,0.0205

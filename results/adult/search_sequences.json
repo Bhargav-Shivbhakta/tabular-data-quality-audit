@@ -1,0 +1,69 @@
+{
+  "search_len": 2,
+  "beam": 10,
+  "horizon": 6,
+  "signature": {
+    "search_len": 2,
+    "beam": 10,
+    "horizon": 6,
+    "topk": 10,
+    "mode": "full",
+    "val_split": "probe/tune"
+  },
+  "best_fixed_proxy": [
+    11,
+    8,
+    3,
+    10
+  ],
+  "best_fixed_truth": [
+    8,
+    3,
+    10,
+    4,
+    9
+  ],
+  "condition_specific": {
+    "missing": [
+      8,
+      3,
+      8
+    ],
+    "noise": [
+      5,
+      8,
+      6,
+      8,
+      0
+    ],
+    "categorical": [
+      8,
+      7
+    ],
+    "duplicates": [
+      11,
+      10
+    ],
+    "mixed_spike_missing": [
+      8,
+      3,
+      5,
+      6,
+      3,
+      5
+    ],
+    "mixed_cat_missing": [
+      8,
+      3,
+      7
+    ],
+    "mixed_dup_noise": [
+      8,
+      3,
+      10,
+      4,
+      9
+    ]
+  },
+  "seconds": 2001.1
+}

@@ -1,0 +1,26 @@
+
+Dataset: bc | condition: mixed_spike_missing | severity 15% | rows 114
+Before: {'completeness': 0.925, 'validity': 0.963, 'consistency': 1.0, 'uniqueness': 1.0, 'plausibility': 0.889}
+
+Step 1: sees [missing_num=0.30, range_viol=0.14, anomaly_rate=0.44, iforest_rate=0.21]
+   top choices: iforest_to_missing (Q=1.98), clip_conservative (Q=1.85), impute_median (Q=1.76)
+   -> iforest_to_missing  reward=-0.18  changed: {'overwritten': 0, 'filled': 0, 'blanked': 44, 'rows_removed': 0, 'changed_clean_looking': 0}
+
+Step 2: sees [missing_num=0.35, range_viol=0.12, anomaly_rate=0.39]
+   top choices: clip_conservative (Q=1.90), clip_moderate (Q=1.53), impute_median (Q=1.39)
+   -> clip_conservative  reward=+1.02  changed: {'overwritten': 218, 'filled': 0, 'blanked': 0, 'rows_removed': 0, 'changed_clean_looking': 0}
+
+Step 3: sees [missing_num=0.35, range_viol=0.06, anomaly_rate=0.39]
+   top choices: clip_moderate (Q=0.82), impute_median (Q=0.78), impute_knn (Q=0.57)
+   -> clip_moderate  reward=+0.67  changed: {'overwritten': 293, 'filled': 0, 'blanked': 0, 'rows_removed': 0, 'changed_clean_looking': 7}
+
+Step 4: sees [missing_num=0.35, range_viol=0.03, anomaly_rate=0.19]
+   top choices: impute_median (Q=0.69), impute_knn (Q=0.57), STOP (Q=0.00)
+   -> impute_median  reward=+0.70  changed: {'overwritten': 0, 'filled': 300, 'blanked': 0, 'rows_removed': 0, 'changed_clean_looking': 0}
+
+Step 5: sees [range_viol=0.03, anomaly_rate=0.18]
+   top choices: STOP (Q=0.01), clip_moderate (Q=-1.16), drop_violating_rows (Q=-2.17)
+   -> STOP  reward=+0.00  changed: {}
+
+After:  {'completeness': 1.0, 'validity': 0.992, 'consistency': 1.0, 'uniqueness': 1.0, 'plausibility': 0.92}
+True result (answer key): {'repair_score': 0.059, 'false_mod_rate': 0.028, 'retention': 1.0, 'J': 0.446}

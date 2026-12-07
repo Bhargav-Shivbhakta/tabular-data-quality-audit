@@ -1,0 +1,48 @@
+{
+  "search_len": 2,
+  "beam": 10,
+  "horizon": 6,
+  "signature": {
+    "search_len": 2,
+    "beam": 10,
+    "horizon": 6,
+    "topk": 10,
+    "mode": "full",
+    "val_split": "probe/tune"
+  },
+  "best_fixed_proxy": [
+    6,
+    10,
+    0
+  ],
+  "best_fixed_truth": [
+    10,
+    1
+  ],
+  "condition_specific": {
+    "missing": [
+      1
+    ],
+    "noise": [
+      6,
+      4,
+      5,
+      1,
+      5
+    ],
+    "duplicates": [
+      9,
+      10
+    ],
+    "mixed_spike_missing": [
+      6,
+      1,
+      5
+    ],
+    "mixed_dup_noise": [
+      10,
+      1
+    ]
+  },
+  "seconds": 488.1
+}

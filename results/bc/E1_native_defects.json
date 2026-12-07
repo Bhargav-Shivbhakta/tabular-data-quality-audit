@@ -1,0 +1,16 @@
+{
+  "raw_rows": 569,
+  "reference_rows": 569,
+  "raw_missing_cells": 0,
+  "raw_exact_duplicate_rows": 0,
+  "dataset": "UCI Breast Cancer Wisconsin (Diagnostic)",
+  "source": "https://archive.ics.uci.edu/dataset/17 (scikit-learn bundled copy)",
+  "license": "CC BY 4.0 (stated on the UCI dataset page)",
+  "doi": "10.24432/C5DW2B",
+  "unit_of_observation": "one breast-mass fine needle aspirate image (one patient sample)",
+  "population_and_period": "University of Wisconsin Hospitals, Madison; donated 1995",
+  "privacy": "anonymised public data; the ID column is not used",
+  "note": "Source is clean; all defects in experiments are synthetic.",
+  "exact_duplicates_removed_before_split": 0,
+  "split_seed": 0
+}

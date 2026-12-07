@@ -1,0 +1,88 @@
+{
+  "h1": {
+    "strongest_conventional_heldout": "rule_based",
+    "dqn": {
+      "diff_mean": -0.0037021046539960924,
+      "ci95": [
+        -0.013073285971003898,
+        0.005041146975511708
+      ],
+      "n_pairs": 10,
+      "comparator": "rule_based",
+      "preservation": 0.9880410516515848,
+      "supported": false
+    },
+    "double_dqn": {
+      "diff_mean": -0.0025951815302144208,
+      "ci95": [
+        -0.011600496466861591,
+        0.0033610463876705583
+      ],
+      "n_pairs": 10,
+      "comparator": "rule_based",
+      "preservation": 0.9910204822555244,
+      "supported": false
+    },
+    "dueling_dqn": {
+      "diff_mean": 0.0026175682261208666,
+      "ci95": [
+        -0.005429782681530205,
+        0.008945580911915215
+      ],
+      "n_pairs": 10,
+      "comparator": "rule_based",
+      "preservation": 0.988510575946585,
+      "supported": false
+    }
+  },
+  "vs_searched_sequence": {
+    "tabular_q": {
+      "diff_mean": -0.01284534150810127,
+      "ci95": [
+        -0.019834697455232853,
+        -0.0063810469073539095
+      ],
+      "n_pairs": 34,
+      "comparator": "best_fixed_truth",
+      "preservation": 0.9916670194046194,
+      "retention_minus_comparator": 8.354218880546327e-05,
+      "supported": false
+    },
+    "dqn": {
+      "diff_mean": -0.008231520085339316,
+      "ci95": [
+        -0.014899168410819381,
+        -0.0019997555253932946
+      ],
+      "n_pairs": 34,
+      "comparator": "best_fixed_truth",
+      "preservation": 0.9878192244406011,
+      "retention_minus_comparator": 2.220446049250313e-16,
+      "supported": false
+    },
+    "double_dqn": {
+      "diff_mean": -0.002385398625144337,
+      "ci95": [
+        -0.006981713963996623,
+        0.0018927029703554024
+      ],
+      "n_pairs": 34,
+      "comparator": "best_fixed_truth",
+      "preservation": 0.990273608065697,
+      "retention_minus_comparator": 8.354218880546327e-05,
+      "supported": false
+    },
+    "dueling_dqn": {
+      "diff_mean": -0.00019724217206262156,
+      "ci95": [
+        -0.004355389649070306,
+        0.003868126554987559
+      ],
+      "n_pairs": 34,
+      "comparator": "best_fixed_truth",
+      "preservation": 0.9878110222811989,
+      "retention_minus_comparator": 4.177109440284266e-05,
+      "supported": false
+    }
+  }
+}

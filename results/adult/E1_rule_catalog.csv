@@ -1,0 +1,15 @@
+rule_id,kind,columns,predicate,reason,severity,version,violations,rate
+R-range-age,range,['age'],17 <= age <= 90,UCI documentation / observed census bounds,error,1.0,0,0.0
+R-range-education-num,range,['education-num'],1 <= education-num <= 16,UCI documentation / observed census bounds,error,1.0,0,0.0
+R-range-capital-gain,range,['capital-gain'],0 <= capital-gain <= 99999,UCI documentation / observed census bounds,error,1.0,0,0.0
+R-range-capital-loss,range,['capital-loss'],0 <= capital-loss <= 4356,UCI documentation / observed census bounds,error,1.0,0,0.0
+R-range-hours-per-week,range,['hours-per-week'],1 <= hours-per-week <= 99,UCI documentation / observed census bounds,error,1.0,0,0.0
+R-domain-workclass,domain,['workclass'],workclass in vocabulary (7 values),documented category list,error,1.0,10,0.00020474182056426845
+R-domain-education,domain,['education'],education in vocabulary (16 values),documented category list,error,1.0,0,0.0
+R-domain-marital-status,domain,['marital-status'],marital-status in vocabulary (7 values),documented category list,error,1.0,0,0.0
+R-domain-occupation,domain,['occupation'],occupation in vocabulary (14 values),documented category list,error,1.0,0,0.0
+R-domain-relationship,domain,['relationship'],relationship in vocabulary (6 values),documented category list,error,1.0,0,0.0
+R-domain-race,domain,['race'],race in vocabulary (5 values),documented category list,error,1.0,0,0.0
+R-domain-sex,domain,['sex'],sex in vocabulary (2 values),documented category list,error,1.0,0,0.0
+R-domain-native-country,domain,['native-country'],native-country in vocabulary (41 values),documented category list,error,1.0,0,0.0
+R-cross-education,cross,"['education', 'education-num']",map(education) == education-num,documented label/code mapping,error,1.0,0,0.0

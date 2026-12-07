@@ -1,0 +1,17 @@
+{
+  "raw_rows": 48842,
+  "reference_rows": 39240,
+  "raw_missing_cells": 6465,
+  "raw_exact_duplicate_rows": 52,
+  "dataset": "UCI Adult Income",
+  "source": "https://archive.ics.uci.edu/dataset/2/adult",
+  "license": "CC BY 4.0 (stated on the UCI dataset page)",
+  "doi": "10.24432/C5XW20",
+  "unit_of_observation": "one person (adult) from the census extract",
+  "population_and_period": "1994 US Census Bureau database extract (Becker and Kohavi)",
+  "privacy": "anonymised public extract; no direct identifiers",
+  "native_label_format_inconsistencies": 16281,
+  "rows_with_native_missing_removed": 3620,
+  "exact_duplicates_removed_before_split": 5982,
+  "split_seed": 0
+}

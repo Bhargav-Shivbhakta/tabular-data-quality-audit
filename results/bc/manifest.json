@@ -1,0 +1,117 @@
+{
+  "dataset": {
+    "dataset": "UCI Breast Cancer Wisconsin (Diagnostic)",
+    "source": "https://archive.ics.uci.edu/dataset/17 (scikit-learn bundled copy)",
+    "license": "CC BY 4.0 (stated on the UCI dataset page)",
+    "doi": "10.24432/C5DW2B",
+    "unit_of_observation": "one breast-mass fine needle aspirate image (one patient sample)",
+    "population_and_period": "University of Wisconsin Hospitals, Madison; donated 1995",
+    "privacy": "anonymised public data; the ID column is not used",
+    "raw_rows": 569,
+    "note": "Source is clean; all defects in experiments are synthetic.",
+    "reference_rows": 569,
+    "exact_duplicates_removed_before_split": 0,
+    "split_sizes": {
+      "train": 341,
+      "val": 114,
+      "test": 114
+    },
+    "split_seed": 0,
+    "validation_use": {
+      "val_probe_rows": 58,
+      "val_tune_rows": 56,
+      "note": "val_probe: clean sample for the reward's validation utility; val_tune: tables for choosing reward weights and fixed sequences; the two halves are disjoint; test rows are used only for final results"
+    }
+  },
+  "schema": {
+    "name": "bc",
+    "n_numeric": 30,
+    "n_categorical": 0,
+    "target": "diagnosis",
+    "group_col": null,
+    "linked_pair": null,
+    "subgroup_cols": [],
+    "range_source": "non-negative measurement; upper = 1.5 x training maximum"
+  },
+  "config": {
+    "dataset": "bc",
+    "data_dir": "data",
+    "out_dir": "results",
+    "mode": "full",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ablation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "rows_per_instance": 1000,
+    "train_pool": 150,
+    "episodes": 800,
+    "eval_every": 50,
+    "test_seeds": [
+      100,
+      101
+    ],
+    "search_len": 2,
+    "search_beam": 10,
+    "search_horizon": 6,
+    "search_topk": 10,
+    "oracle_instances": 6,
+    "downstream_rows": 4000,
+    "jobs": 1,
+    "algos": [
+      "tabular_q",
+      "dqn",
+      "double_dqn",
+      "dueling_dqn"
+    ],
+    "reward_ablations": [
+      "no_q",
+      "no_u",
+      "no_l",
+      "no_c",
+      "util_only",
+      "oracle"
+    ],
+    "weight_grid": [
+      {
+        "q": 2.0,
+        "u": 1.5,
+        "l": 2.0,
+        "c": 0.1
+      },
+      {
+        "q": 1.0,
+        "u": 1.0,
+        "l": 1.0,
+        "c": 0.1
+      },
+      {
+        "q": 2.0,
+        "u": 1.0,
+        "l": 4.0,
+        "c": 0.1
+      },
+      {
+        "q": 1.0,
+        "u": 2.0,
+        "l": 2.0,
+        "c": 0.1
+      },
+      {
+        "q": 3.0,
+        "u": 1.0,
+        "l": 2.0,
+        "c": 0.05
+      }
+    ],
+    "weight_episodes": 300,
+    "weight_seed": 99
+  }
+}

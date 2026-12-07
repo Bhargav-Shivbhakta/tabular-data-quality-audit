@@ -1,0 +1,5 @@
+table,completeness,validity,consistency,uniqueness,plausibility
+raw (as published),1.0,1.0,1.0,1.0,0.9563561804335091
+clean reference,1.0,1.0,1.0,1.0,0.9563561804335091
+"corrupted (missing, 10%)",0.9,1.0,1.0,1.0,0.9567901234567902
+"corrupted (mixed_dup_noise, 10%)",0.9485333333333333,0.9963452347483834,1.0,1.0,0.9522069159403992
