@@ -1,4 +1,4 @@
-# CleanPolicy: Can a Learned Policy Clean Tabular Data Better Than a Fixed Cleaning Pipeline?
+# CleanPolicy: Adaptive Sequential Data Cleaning with Reinforcement Learning
 
 **CS 677 Data Quality Assurance, San Diego State University, Fall 2026 (Prof. Hajar Homayouni). Final project code.**
 Team: Anusha Anand Karve, Atharva Pravin Hebare, Bhargav Uday Shivbhakta.
@@ -37,7 +37,7 @@ test tables against the true values.
 | Q1: which native defects does each dataset have? | `E1_native_defects.json`, `E1_dq_dimensions.csv` | Adult: 6,465 cells coded "?" in 3,620 rows; 16,281 labels in a different format (">50K."); 5,982 repeated rows once `fnlwgt` is dropped (uniqueness 0.848). Breast Cancer: none. |
 | Q2: how well do rules and statistical detectors find injected errors? | `E2_detection.csv` | Range rules are always precise (precision 1.0) but miss errors that stay in range; statistical detectors trade precision for recall; on near duplicates with noise every detector is weak (F1 0.04 to 0.38). |
 | Q3: does the order of cleaning operations matter? | `E6_order_sensitivity.csv`, `E6_order_within_set.csv` | Yes, for some mixtures: with the same operations, order changes repair by up to 0.10 on Adult; by at most 0.02 on Breast Cancer. |
-| Q4 (H1): does DQN improve repair by at least 0.05 over the strongest tuned conventional baseline on held-out errors, preserving at least 98% of correct cells? | `H1_verdict.json` (`h1`) | **Not supported.** Adult: DQN vs hand pipeline -0.025 (95% CI [-0.039, -0.013]); Breast Cancer: DQN vs rule-based -0.004 ([-0.013, 0.005]). Preservation stays above 0.98 (0.994 and 0.988). |
+| Q4 (H1): does DQN improve repair by at least 0.05 over the strongest tuned conventional baseline on held-out errors, preserving at least 98% of correct cells? | `H1_verdict.json` (`h1`), `H1_vs_all_methods.csv` | **Significant wins over two fixed baselines; +0.05 target not reached.** DQN vs hand pipeline, Breast Cancer: +0.023 (95% CI [0.008, 0.041]); DQN vs best fixed sequence, Adult: +0.127 ([0.034, 0.222]). Against the strongest method: Adult hand pipeline ahead, -0.025 ([-0.039, -0.013]); Breast Cancer level with rule-based, -0.004 ([-0.013, 0.005]). Preservation stays above 0.98 (0.994 and 0.988). |
 | Q5: what defects remain after cleaning, and how do classifiers and subgroups fare? | `E3b_dq_before_after.csv`, `E5_downstream.csv`, `E12_subgroups.csv` | Most cleaners remove nearly all missing cells; residual rule violations differ by method (Adult: 0.099 per row after the searched sequence vs 0.021 after DQN); downstream F1 changes little. |
 
 Recompute the verdicts with `python -m cleanpolicy verdict --dataset adult`.
@@ -180,6 +180,7 @@ Everything is written to `results/<dataset>/`:
 | `E12_subgroups.csv` | repair quality by sex and race, Adult |
 | `E15_headroom.csv`, `E15_headroom_summary.csv` | adaptivity headroom |
 | `H1_verdict.json` | hypothesis tests: `h1` (primary hypothesis) and `vs_searched_sequence` (each learned method vs the best fixed sequence found by search); recompute with `python -m cleanpolicy verdict --dataset adult` |
+| `H1_vs_all_methods.csv` | DQN against every conventional method on the held-out tables (paired bootstrap); recompute with `python reporting/dqn_vs_all_methods.py` |
 | `figures/*.png` | all charts (200 dpi) |
 | `manifest.json` | dataset checksums, split sizes, configuration |
 

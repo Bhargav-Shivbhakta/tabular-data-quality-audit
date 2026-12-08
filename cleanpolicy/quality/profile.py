@@ -4,7 +4,7 @@ Each dimension has an explicit formula and granularity:
   completeness  = non-missing feature cells / all feature cells                      (attribute/dataset)
   validity      = 1 - (range + domain violating cells) / checked non-missing cells   (value)
   consistency   = 1 - rows breaking a cross-field rule / rows                         (record)
-  uniqueness    = 1 - exact duplicate rows / rows                                     (record/dataset)
+  uniqueness    = 1 - rows duplicated on the feature columns / rows                  (record/dataset)
   plausibility  = 1 - numeric cells with robust z > 3 / non-missing numeric cells     (value, statistical)
 Accuracy needs ground truth and is computed by the evaluator (repair score), not here.
 """

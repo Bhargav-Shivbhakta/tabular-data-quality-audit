@@ -1,0 +1,6 @@
+dataset,method,comparator,diff_mean,ci95_low,ci95_high,n_pairs,significant
+adult,dqn,fixed_pipeline,-0.0254,-0.039,-0.0131,14,True
+adult,dqn,rule_based,0.0069,-0.0178,0.0314,14,False
+adult,dqn,greedy,0.0167,-0.0223,0.0841,14,False
+adult,dqn,best_fixed_proxy,0.2721,0.1627,0.3743,14,True
+adult,dqn,best_fixed_truth,0.1269,0.0341,0.2219,14,True
